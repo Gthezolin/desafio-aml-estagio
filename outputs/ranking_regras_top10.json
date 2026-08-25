@@ -1,0 +1,191 @@
+[
+  {
+    "cliente_id": "CLI-014",
+    "score_regras": 3,
+    "n_ocorrencias_regra1": 0,
+    "n_ocorrencias_regra2": 3,
+    "volume_total_brl": 80629.99,
+    "detalhe_regra1": [],
+    "detalhe_regra2": [
+      {
+        "id": "OP-00133",
+        "valor_brl": 23640.97,
+        "mediana_cliente_brl": 2308.41
+      },
+      {
+        "id": "OP-00129",
+        "valor_brl": 13660.65,
+        "mediana_cliente_brl": 2308.41
+      },
+      {
+        "id": "OP-00315",
+        "valor_brl": 21064.59,
+        "mediana_cliente_brl": 2308.41
+      }
+    ]
+  },
+  {
+    "cliente_id": "CLI-029",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 1,
+    "n_ocorrencias_regra2": 0,
+    "volume_total_brl": 191385.77,
+    "detalhe_regra1": [
+      {
+        "data": "2026-05-26",
+        "n_ops": 4,
+        "soma_brl": 71297.68,
+        "maior_operacao_brl": 19418.96
+      }
+    ],
+    "detalhe_regra2": []
+  },
+  {
+    "cliente_id": "CLI-023",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 0,
+    "n_ocorrencias_regra2": 2,
+    "volume_total_brl": 148535.02,
+    "detalhe_regra1": [],
+    "detalhe_regra2": [
+      {
+        "id": "OP-00219",
+        "valor_brl": 41768.17,
+        "mediana_cliente_brl": 3241.16
+      },
+      {
+        "id": "OP-00317",
+        "valor_brl": 65417.17,
+        "mediana_cliente_brl": 3241.16
+      }
+    ]
+  },
+  {
+    "cliente_id": "CLI-017",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 1,
+    "n_ocorrencias_regra2": 0,
+    "volume_total_brl": 121391.37,
+    "detalhe_regra1": [
+      {
+        "data": "2026-03-08",
+        "n_ops": 4,
+        "soma_brl": 64673.88,
+        "maior_operacao_brl": 18761.22
+      }
+    ],
+    "detalhe_regra2": []
+  },
+  {
+    "cliente_id": "CLI-002",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 1,
+    "n_ocorrencias_regra2": 0,
+    "volume_total_brl": 107965.38,
+    "detalhe_regra1": [
+      {
+        "data": "2026-05-01",
+        "n_ops": 4,
+        "soma_brl": 64723.09,
+        "maior_operacao_brl": 17998.6
+      }
+    ],
+    "detalhe_regra2": []
+  },
+  {
+    "cliente_id": "CLI-003",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 1,
+    "n_ocorrencias_regra2": 0,
+    "volume_total_brl": 102241.09,
+    "detalhe_regra1": [
+      {
+        "data": "2026-05-02",
+        "n_ops": 4,
+        "soma_brl": 50846.72,
+        "maior_operacao_brl": 18631.47
+      }
+    ],
+    "detalhe_regra2": []
+  },
+  {
+    "cliente_id": "CLI-028",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 0,
+    "n_ocorrencias_regra2": 2,
+    "volume_total_brl": 88750.8,
+    "detalhe_regra1": [],
+    "detalhe_regra2": [
+      {
+        "id": "OP-00308",
+        "valor_brl": 27715.48,
+        "mediana_cliente_brl": 4430.25
+      },
+      {
+        "id": "OP-00307",
+        "valor_brl": 24875.39,
+        "mediana_cliente_brl": 4430.25
+      }
+    ]
+  },
+  {
+    "cliente_id": "CLI-013",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 0,
+    "n_ocorrencias_regra2": 2,
+    "volume_total_brl": 81730.99,
+    "detalhe_regra1": [],
+    "detalhe_regra2": [
+      {
+        "id": "OP-00310",
+        "valor_brl": 28487.76,
+        "mediana_cliente_brl": 3146.22
+      },
+      {
+        "id": "OP-00309",
+        "valor_brl": 26754.23,
+        "mediana_cliente_brl": 3146.22
+      }
+    ]
+  },
+  {
+    "cliente_id": "CLI-005",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 0,
+    "n_ocorrencias_regra2": 2,
+    "volume_total_brl": 64742.66,
+    "detalhe_regra1": [],
+    "detalhe_regra2": [
+      {
+        "id": "OP-00049",
+        "valor_brl": 11988.17,
+        "mediana_cliente_brl": 2144.18
+      },
+      {
+        "id": "OP-00043",
+        "valor_brl": 30743.97,
+        "mediana_cliente_brl": 2144.18
+      }
+    ]
+  },
+  {
+    "cliente_id": "CLI-026",
+    "score_regras": 2,
+    "n_ocorrencias_regra1": 0,
+    "n_ocorrencias_regra2": 2,
+    "volume_total_brl": 54729.28,
+    "detalhe_regra1": [],
+    "detalhe_regra2": [
+      {
+        "id": "OP-00253",
+        "valor_brl": 21261.01,
+        "mediana_cliente_brl": 2032.93
+      },
+      {
+        "id": "OP-00247",
+        "valor_brl": 12518.3,
+        "mediana_cliente_brl": 2032.93
+      }
+    ]
+  }
+]

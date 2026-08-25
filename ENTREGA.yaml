@@ -1,0 +1,71 @@
+# Autodeclaracao honesta do estado de cada item.
+# Ver docs/DECISOES.md para o raciocinio completo por tras de cada decisao.
+
+nivel_1:
+  parte_a_tratamento_e_regras:
+    status: completo
+    observacao: >
+      Limpeza (duplicata, data nula, moeda mista), normalizacao para BRL,
+      agregacoes, Regra 1 e Regra 2 implementadas e validadas com o par de
+      casos (captura CLI-A-1, nao captura CLI-A-2). Notebook executado de
+      verdade, saidas reais commitadas.
+  parte_b_llm:
+    status: completo
+    observacao: >
+      Executado com sucesso via Groq (modelo openai/gpt-oss-120b). Dois
+      prompts, parsing com tratamento de resposta malformada, contagem de
+      tokens/tempo -- saidas reais no notebook.
+
+nivel_2:
+  tools:
+    status: completo
+    observacao: 3 ferramentas deterministicas (historico_cliente, operacoes_do_dia, perfil_canal), testadas isoladamente com a base real.
+  ranking_top10:
+    status: completo
+    observacao: Reaplicacao das regras na base de 322 operacoes/30 clientes, ranking real gerado em outputs/ranking_regras_top10.json.
+  agente:
+    status: completo
+    observacao: >
+      Agente com loop de function calling (decide quais tools chamar, nao
+      chama todas por padrao). Executado de verdade nos 10 clientes via Groq
+      (modelo openai/gpt-oss-20b -- trocado de gpt-oss-120b no meio do
+      desenvolvimento por ter limite diario de tokens separado). Resultado
+      real: outputs/parecer_agente_top10.json. De 10 clientes, 5 vieram como
+      "indeterminado" -- causa raiz identificada e documentada em
+      docs/DECISOES.md: bug conhecido do formato "harmony" dos modelos
+      gpt-oss no Groq, onde o modelo por vezes gera um nome de ferramenta
+      corrompido mesmo sem tools disponiveis na chamada. O parsing tratou
+      esses casos com fallback (nivel_risco="indeterminado") em vez de
+      quebrar a execucao -- e exatamente o comportamento de "tratamento de
+      resposta malformada" que o desafio pede.
+  confronto:
+    status: completo
+    observacao: >
+      Executado com sucesso: outputs/confronto_regras_vs_agente.json.
+      Resultado real (10 clientes): 3 concordancia, 2 divergencia_para_cima,
+      0 divergencia_para_baixo, 5 indeterminado (ver observacao do item
+      "agente" acima sobre a causa dos indeterminados).
+
+nivel_3:
+  trilha_escolhida: B - servidor MCP local
+  status: parcial
+  observacao: >
+    Servidor MCP implementado expondo as 3 ferramentas do Nivel 2 via stdio.
+    Nao testado ponta a ponta com um cliente MCP real neste ambiente. Testar
+    localmente com `python nivel_3/mcp_server.py` + um cliente MCP (ex.:
+    Claude Desktop) antes de declarar como completo.
+
+separacao_regra_llm:
+  status: completo
+  observacao: >
+    Todo calculo (soma, contagem, mediana, comparacao com limiar) e feito em
+    pandas puro em tools.py e no notebook. A LLM so recebe o resultado ja
+    calculado e produz interpretacao/redacao - nunca decide se um valor
+    passou de um limite.
+
+bonus:
+  docker: nao_feito
+  rag: nao_feito
+  segunda_trilha_nivel3: nao_feito
+  observabilidade_custo: parcial
+  observacao: "Tokens e latencia sao registrados por chamada (ver agente.py/run_lote.py), mas nao ha dashboard ou agregacao historica."

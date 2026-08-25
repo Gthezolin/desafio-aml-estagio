@@ -1,0 +1,468 @@
+[
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-014",
+      "score_regras": 3,
+      "n_ocorrencias_regra1": 0,
+      "n_ocorrencias_regra2": 3,
+      "volume_total_brl": 80629.99,
+      "detalhe_regra1": [],
+      "detalhe_regra2": [
+        {
+          "id": "OP-00133",
+          "valor_brl": 23640.97,
+          "mediana_cliente_brl": 2308.41
+        },
+        {
+          "id": "OP-00129",
+          "valor_brl": 13660.65,
+          "mediana_cliente_brl": 2308.41
+        },
+        {
+          "id": "OP-00315",
+          "valor_brl": 21064.59,
+          "mediana_cliente_brl": 2308.41
+        }
+      ]
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-014",
+      "erro": "Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"operacoes_do_dia<|channel|>assistant<|channel|>commentary\", \"arguments\": {\"cliente_id\":\"CLI-014\",\"data\":\"2026-04-30\"}}'}}"
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-029",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 1,
+      "n_ocorrencias_regra2": 0,
+      "volume_total_brl": 191385.77,
+      "detalhe_regra1": [
+        {
+          "data": "2026-05-26",
+          "n_ops": 4,
+          "soma_brl": 71297.68,
+          "maior_operacao_brl": 19418.96
+        }
+      ],
+      "detalhe_regra2": []
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-029",
+      "parecer": {
+        "nivel_risco": "alto",
+        "tipologia_suspeita": "Estruturação de depósitos via TED (fracionamento em 1 data)",
+        "red_flags": [
+          "4 transações em 26/05/2026 somando R$71.297,68, representando mais de 40% do volume total do cliente",
+          "Uso predominante de TED (7 de 16 operações, R$138.180,17)",
+          "Número elevado de contrapartes distintas (15) em relação ao total de operações (16)",
+          "Transações de diferentes tipos (saque, depósito, transferência recebida) em um único dia",
+          "Distribuição de canais indica uso de múltiplos canais (TED, PIX, boleto, espécie) em curto intervalo"
+        ],
+        "justificativa": "O cliente CLI-029 realizou quatro transações em 26/05/2026 que somam R$71.297,68, um valor substancial em relação ao volume médio diário (R$11.961,61). A concentração de valor em um único dia, combinada com o uso predominante de TED e a alta variedade de contrapartes, sugere um padrão de fracionamento típico de estruturação para evitar limites de monitoramento. Esses elementos indicam risco elevado de lavagem de dinheiro.",
+        "ferramentas_usadas": [
+          "historico_cliente",
+          "operacoes_do_dia",
+          "perfil_canal"
+        ]
+      },
+      "ferramentas_chamadas": [
+        {
+          "turno": 0,
+          "ferramenta": "historico_cliente",
+          "args": {
+            "cliente_id": "CLI-029"
+          }
+        },
+        {
+          "turno": 1,
+          "ferramenta": "operacoes_do_dia",
+          "args": {
+            "cliente_id": "CLI-029",
+            "data": "2026-05-26"
+          }
+        },
+        {
+          "turno": 2,
+          "ferramenta": "perfil_canal",
+          "args": {
+            "cliente_id": "CLI-029"
+          }
+        }
+      ],
+      "n_turnos": 4,
+      "duracao_s": 69.34,
+      "tokens": {
+        "prompt_tokens": 8161,
+        "completion_tokens": 2769,
+        "total_tokens": 10930
+      },
+      "erro_parse": null
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-023",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 0,
+      "n_ocorrencias_regra2": 2,
+      "volume_total_brl": 148535.02,
+      "detalhe_regra1": [],
+      "detalhe_regra2": [
+        {
+          "id": "OP-00219",
+          "valor_brl": 41768.17,
+          "mediana_cliente_brl": 3241.16
+        },
+        {
+          "id": "OP-00317",
+          "valor_brl": 65417.17,
+          "mediana_cliente_brl": 3241.16
+        }
+      ]
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-023",
+      "parecer": {
+        "nivel_risco": "medio",
+        "tipologia_suspeita": "Operações de valor atípico em canais de alta liquidez (transferência TED e saque em espécie)",
+        "red_flags": [
+          "Valor de saque em espécie (R$41.768,17) muito acima da média de operações do cliente",
+          "Transferência TED de alto valor (R$65.417,17) sem histórico de transações semelhantes",
+          "Número de operações de alto valor (2) em curto período (Mar–Mai)",
+          "Distribuição de canais indica predominância de TEDs, sugerindo movimentação de caixa",
+          "Cliente possui apenas 12 operações no período, tornando as duas altas transações anômalas"
+        ],
+        "justificativa": "O histórico do cliente mostra 12 operações entre 06/03 e 19/05 de 2026, com volume total de R$148.535,02 e média de R$12.378,92. Duas transações se destacam: um saque em espécie de R$41.768,17 e uma transferência TED de R$65.417,17, ambos muito superiores à média e mediana (R$3.241,16). A predominância de TEDs e a ausência de operações semelhantes no histórico indicam que essas movimentações são atípicas e podem indicar tentativa de lavagem de dinheiro ou movimentação de recursos ilícitos. Embora não haja evidências de legitimidade (por exemplo, comprovação de renda ou atividade empresarial), a combinação de alto valor, canais de alta liquidez e frequência reduzida de operações sugere risco médio. Recomenda-se aprofundar a investigação, solicitando documentos de origem dos recursos e verificando a identidade das contrapartes envolvidas.",
+        "ferramentas_usadas": [
+          "historico_cliente",
+          "perfil_canal"
+        ]
+      },
+      "ferramentas_chamadas": [
+        {
+          "turno": 0,
+          "ferramenta": "historico_cliente",
+          "args": {
+            "cliente_id": "CLI-023"
+          }
+        },
+        {
+          "turno": 1,
+          "ferramenta": "operacoes_do_dia",
+          "args": {
+            "cliente_id": "CLI-023",
+            "data": "2026-05-19"
+          }
+        },
+        {
+          "turno": 2,
+          "ferramenta": "perfil_canal",
+          "args": {
+            "cliente_id": "CLI-023"
+          }
+        }
+      ],
+      "n_turnos": 4,
+      "duracao_s": 39.08,
+      "tokens": {
+        "prompt_tokens": 3885,
+        "completion_tokens": 1097,
+        "total_tokens": 4982
+      },
+      "erro_parse": null
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-017",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 1,
+      "n_ocorrencias_regra2": 0,
+      "volume_total_brl": 121391.37,
+      "detalhe_regra1": [
+        {
+          "data": "2026-03-08",
+          "n_ops": 4,
+          "soma_brl": 64673.88,
+          "maior_operacao_brl": 18761.22
+        }
+      ],
+      "detalhe_regra2": []
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-017",
+      "erro": "Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"operacoes_do_dia\", \"arguments\": {\"cliente_id\":\"CLI-017\",\"data\":\"2026-04-24\"}}'}}"
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-002",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 1,
+      "n_ocorrencias_regra2": 0,
+      "volume_total_brl": 107965.38,
+      "detalhe_regra1": [
+        {
+          "data": "2026-05-01",
+          "n_ops": 4,
+          "soma_brl": 64723.09,
+          "maior_operacao_brl": 17998.6
+        }
+      ],
+      "detalhe_regra2": []
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-002",
+      "erro": "Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"operacoes_do_dia\", \"arguments\": {\"cliente_id\":\"CLI-002\",\"data\":\"2026-05-20\"}}'}}"
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-003",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 1,
+      "n_ocorrencias_regra2": 0,
+      "volume_total_brl": 102241.09,
+      "detalhe_regra1": [
+        {
+          "data": "2026-05-02",
+          "n_ops": 4,
+          "soma_brl": 50846.72,
+          "maior_operacao_brl": 18631.47
+        }
+      ],
+      "detalhe_regra2": []
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-003",
+      "erro": "Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"operacoes_do_dia\", \"arguments\": {\"cliente_id\":\"CLI-003\",\"data\":\"2026-04-01\"}}'}}"
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-028",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 0,
+      "n_ocorrencias_regra2": 2,
+      "volume_total_brl": 88750.8,
+      "detalhe_regra1": [],
+      "detalhe_regra2": [
+        {
+          "id": "OP-00308",
+          "valor_brl": 27715.48,
+          "mediana_cliente_brl": 4430.25
+        },
+        {
+          "id": "OP-00307",
+          "valor_brl": 24875.39,
+          "mediana_cliente_brl": 4430.25
+        }
+      ]
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-028",
+      "parecer": {
+        "nivel_risco": "medio",
+        "tipologia_suspeita": "Transferências de valor atípico via TED",
+        "red_flags": [
+          "Dois depósitos/transferências com valores superiores a 2× a mediana (≈ 8860 BRL)",
+          "Uso predominante de TED (5 de 12 operações)",
+          "Volume total de operações elevado (≈ 88.8k BRL) em curto período (73 dias)",
+          "Máximo de 27.7k BRL em uma única operação"
+        ],
+        "justificativa": "O cliente realizou 12 operações em 73 dias, com média de 7.4k BRL e mediana de 4.4k BRL. Dois valores atípicos foram identificados, sendo o maior 27.7k BRL. A distribuição de canais mostra predominância de TED, comum em transferências de valor elevado. Não há evidências de estruturação (ex.: múltiplas transferências de valores semelhantes para a mesma contraparte), nem de movimentação para contas de risco. O perfil geral indica atividade comercial legítima, mas os valores atípicos geram atenção. Assim, a classificação de risco é média, recomendando monitoramento adicional.",
+        "ferramentas_usadas": [
+          "historico_cliente",
+          "perfil_canal",
+          "operacoes_do_dia"
+        ]
+      },
+      "ferramentas_chamadas": [
+        {
+          "turno": 0,
+          "ferramenta": "historico_cliente",
+          "args": {
+            "cliente_id": "CLI-028"
+          }
+        },
+        {
+          "turno": 1,
+          "ferramenta": "perfil_canal",
+          "args": {
+            "cliente_id": "CLI-028"
+          }
+        },
+        {
+          "turno": 2,
+          "ferramenta": "operacoes_do_dia",
+          "args": {
+            "cliente_id": "CLI-028",
+            "data": "2026-03-03"
+          }
+        },
+        {
+          "turno": 3,
+          "ferramenta": "operacoes_do_dia",
+          "args": {
+            "cliente_id": "CLI-028",
+            "data": "2026-03-04"
+          }
+        }
+      ],
+      "n_turnos": 5,
+      "duracao_s": 50.08,
+      "tokens": {
+        "prompt_tokens": 5575,
+        "completion_tokens": 1358,
+        "total_tokens": 6933
+      },
+      "erro_parse": null
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-013",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 0,
+      "n_ocorrencias_regra2": 2,
+      "volume_total_brl": 81730.99,
+      "detalhe_regra1": [],
+      "detalhe_regra2": [
+        {
+          "id": "OP-00310",
+          "valor_brl": 28487.76,
+          "mediana_cliente_brl": 3146.22
+        },
+        {
+          "id": "OP-00309",
+          "valor_brl": 26754.23,
+          "mediana_cliente_brl": 3146.22
+        }
+      ]
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-013",
+      "parecer": {
+        "nivel_risco": "medio",
+        "tipologia_suspeita": "Operações de valor atípico",
+        "red_flags": [
+          "Operações com valores significativamente superiores à mediana (max 28.487,76 BRL)",
+          "Número de contrapartes distintas igual ao número total de operações (10/10)",
+          "Volume total (81.730,99 BRL) elevado em relação ao valor médio (8.173,10 BRL) e mediano (3.146,22 BRL)"
+        ],
+        "justificativa": "O cliente CLI-013 realizou 10 operações entre 06/03/2026 e 16/05/2026, com um volume total de 81.730,99 BRL. A mediana das transações é de 3.146,22 BRL, enquanto o valor máximo registrado foi 28.487,76 BRL, indicando duas operações atípicas que acionaram a regra determinística. O número de contrapartes distintas é igual ao número total de operações, sugerindo que cada transação envolveu uma contraparte única, o que pode indicar movimentação de fundos de origem não consolidada. Embora não haja outras evidências de atividades ilícitas, a combinação de valores atípicos, volume elevado e alta dispersão de contrapartes justifica um nível de risco médio e recomenda monitoramento adicional.",
+        "ferramentas_usadas": [
+          "historico_cliente"
+        ]
+      },
+      "ferramentas_chamadas": [
+        {
+          "turno": 0,
+          "ferramenta": "historico_cliente",
+          "args": {
+            "cliente_id": "CLI-013"
+          }
+        }
+      ],
+      "n_turnos": 2,
+      "duracao_s": 13.51,
+      "tokens": {
+        "prompt_tokens": 1259,
+        "completion_tokens": 745,
+        "total_tokens": 2004
+      },
+      "erro_parse": null
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-005",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 0,
+      "n_ocorrencias_regra2": 2,
+      "volume_total_brl": 64742.66,
+      "detalhe_regra1": [],
+      "detalhe_regra2": [
+        {
+          "id": "OP-00049",
+          "valor_brl": 11988.17,
+          "mediana_cliente_brl": 2144.18
+        },
+        {
+          "id": "OP-00043",
+          "valor_brl": 30743.97,
+          "mediana_cliente_brl": 2144.18
+        }
+      ]
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-005",
+      "erro": "Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"operacoes_do_dia\", \"arguments\": {\"cliente_id\":\"CLI-005\",\"data\":\"2026-05-01\"}}'}}"
+    }
+  },
+  {
+    "ranking_regras": {
+      "cliente_id": "CLI-026",
+      "score_regras": 2,
+      "n_ocorrencias_regra1": 0,
+      "n_ocorrencias_regra2": 2,
+      "volume_total_brl": 54729.28,
+      "detalhe_regra1": [],
+      "detalhe_regra2": [
+        {
+          "id": "OP-00253",
+          "valor_brl": 21261.01,
+          "mediana_cliente_brl": 2032.93
+        },
+        {
+          "id": "OP-00247",
+          "valor_brl": 12518.3,
+          "mediana_cliente_brl": 2032.93
+        }
+      ]
+    },
+    "resultado_agente": {
+      "cliente_id": "CLI-026",
+      "parecer": {
+        "nivel_risco": "alto",
+        "tipologia_suspeita": "Operações de valor atípico",
+        "red_flags": [
+          "Operação de pagamento de valor muito alto via PIX (R$ 21.261,01)",
+          "Operação de saque via cartão de valor atípico (R$ 1.563,31)",
+          "Número de operações atípicas > 1 em curto período"
+        ],
+        "justificativa": "O cliente CLI-026 realizou duas operações em 17/05/2026 que excedem significativamente o valor mediano (R$ 2.032,93) do histórico. A primeira operação, um pagamento via PIX de R$ 21.261,01, representa um valor muito alto e pode indicar movimentação de recursos de origem duvidosa. A segunda operação, um saque via cartão de R$ 1.563,31, também é atípica em relação ao padrão de transações do cliente. A ocorrência de duas operações atípicas em um único dia, combinada com o uso de canais de pagamento rápidos (PIX) e de saque em cartão, aumenta a probabilidade de lavagem de dinheiro. Assim, a classificação de risco é considerada alta.",
+        "ferramentas_usadas": [
+          "historico_cliente",
+          "operacoes_do_dia"
+        ]
+      },
+      "ferramentas_chamadas": [
+        {
+          "turno": 0,
+          "ferramenta": "historico_cliente",
+          "args": {
+            "cliente_id": "CLI-026"
+          }
+        },
+        {
+          "turno": 1,
+          "ferramenta": "operacoes_do_dia",
+          "args": {
+            "cliente_id": "CLI-026",
+            "data": "2026-05-17"
+          }
+        }
+      ],
+      "n_turnos": 3,
+      "duracao_s": 43.2,
+      "tokens": {
+        "prompt_tokens": 4226,
+        "completion_tokens": 1703,
+        "total_tokens": 5929
+      },
+      "erro_parse": null
+    }
+  }
+]

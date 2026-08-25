@@ -1,0 +1,110 @@
+{
+  "n_clientes": 10,
+  "taxa_concordancia": 0.3,
+  "contagem": {
+    "concordancia": 3,
+    "divergencia_para_cima": 2,
+    "divergencia_para_baixo": 0,
+    "indeterminado": 5
+  },
+  "comparacoes": [
+    {
+      "cliente_id": "CLI-014",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "indeterminado",
+      "classificacao": "indeterminado",
+      "tipologia_agente": null,
+      "ferramentas_usadas": []
+    },
+    {
+      "cliente_id": "CLI-029",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "alto",
+      "classificacao": "divergencia_para_cima",
+      "tipologia_agente": "Estruturação de depósitos via TED (fracionamento em 1 data)",
+      "ferramentas_usadas": [
+        "historico_cliente",
+        "operacoes_do_dia",
+        "perfil_canal"
+      ]
+    },
+    {
+      "cliente_id": "CLI-023",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "medio",
+      "classificacao": "concordancia",
+      "tipologia_agente": "Operações de valor atípico em canais de alta liquidez (transferência TED e saque em espécie)",
+      "ferramentas_usadas": [
+        "historico_cliente",
+        "operacoes_do_dia",
+        "perfil_canal"
+      ]
+    },
+    {
+      "cliente_id": "CLI-017",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "indeterminado",
+      "classificacao": "indeterminado",
+      "tipologia_agente": null,
+      "ferramentas_usadas": []
+    },
+    {
+      "cliente_id": "CLI-002",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "indeterminado",
+      "classificacao": "indeterminado",
+      "tipologia_agente": null,
+      "ferramentas_usadas": []
+    },
+    {
+      "cliente_id": "CLI-003",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "indeterminado",
+      "classificacao": "indeterminado",
+      "tipologia_agente": null,
+      "ferramentas_usadas": []
+    },
+    {
+      "cliente_id": "CLI-028",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "medio",
+      "classificacao": "concordancia",
+      "tipologia_agente": "Transferências de valor atípico via TED",
+      "ferramentas_usadas": [
+        "historico_cliente",
+        "perfil_canal",
+        "operacoes_do_dia",
+        "operacoes_do_dia"
+      ]
+    },
+    {
+      "cliente_id": "CLI-013",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "medio",
+      "classificacao": "concordancia",
+      "tipologia_agente": "Operações de valor atípico",
+      "ferramentas_usadas": [
+        "historico_cliente"
+      ]
+    },
+    {
+      "cliente_id": "CLI-005",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "indeterminado",
+      "classificacao": "indeterminado",
+      "tipologia_agente": null,
+      "ferramentas_usadas": []
+    },
+    {
+      "cliente_id": "CLI-026",
+      "nivel_esperado_pela_regra": "medio",
+      "nivel_dado_pelo_agente": "alto",
+      "classificacao": "divergencia_para_cima",
+      "tipologia_agente": "Operações de valor atípico",
+      "ferramentas_usadas": [
+        "historico_cliente",
+        "operacoes_do_dia"
+      ]
+    }
+  ]
+}
